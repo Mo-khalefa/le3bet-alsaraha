@@ -98,6 +98,59 @@ footer a{color:#ffc61a}
 </footer>
 </div>
 
+  <script>
+  (() => {
+    'use strict';
+    const endpoint = 'https://abacus.jasoncameron.dev/hit/mokhalefa-le3bet/';
+    const track = (key) => {
+      try {
+        void fetch(endpoint + key, {
+          keepalive: true,
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          mode: 'no-cors',
+          cache: 'no-store'
+        }).catch(() => {});
+      } catch (_) {}
+    };
+
+    const sourceKey = () => {
+      if (!document.referrer) return 'src-direct';
+      try {
+        const host = new URL(document.referrer).hostname.toLowerCase().replace(/\.$/, '');
+        const from = (domain) => host === domain || host.endsWith('.' + domain);
+        if (from('instagram.com')) return 'src-instagram';
+        if (from('youtube.com') || from('youtu.be')) return 'src-youtube';
+        if (from('whatsapp.com') || from('wa.me')) return 'src-whatsapp';
+        if (from('facebook.com') || from('fb.com')) return 'src-facebook';
+        if (/(^|\.)google\.(com|[a-z]{2}|(?:com|co)\.[a-z]{2})$/.test(host)) return 'src-google';
+      } catch (_) {}
+      return 'src-other';
+    };
+
+    // Match the four existing buttons in display order, without changing their links.
+    try {
+      const buttons = document.querySelectorAll('#download > a.btn');
+      const keys = ['dl-main', 'dl-drive', 'dl-mediafire', 'dl-uptodown'];
+      if (buttons.length === keys.length) buttons.forEach((button, i) => {
+        button.addEventListener('click', () => track(keys[i]), {capture: true, passive: true});
+        button.addEventListener('auxclick', (event) => {
+          if (event.button === 1) track(keys[i]);
+        }, {capture: true, passive: true});
+      });
+    } catch (_) {}
+
+    try {
+      const sessionKey = 'mokhalefa-le3bet:visit-counted';
+      if (!sessionStorage.getItem(sessionKey)) {
+        sessionStorage.setItem(sessionKey, '1');
+        track('pageview');
+        track(sourceKey());
+      }
+    } catch (_) {}
+  })();
+  </script>
+
   <script src="https://mo-khalefa.github.io/alsaraha-play/27-ads.js" data-page="download"></script>
 <style>
 .wa-contact{position:fixed;left:16px;top:7.9%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:4px}.wa-float{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;text-decoration:none;border-radius:50%;box-shadow:0 3px 13px rgba(0,0,0,.4);transition:background .2s,transform .2s}
